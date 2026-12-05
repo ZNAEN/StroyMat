@@ -1,0 +1,179 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Тест по строительным конструкциям</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column, a single question card at a time, no navigation grid. Blueprint-blue accent on cool concrete neutrals. */
+:root{
+  --bg:#e9edf1; --card:#ffffff; --ink:#18222d; --mut:#5b6877; --line:#cfd6de; --soft:#f2f5f8;
+  --acc:#1f5f9e; --acc-ink:#ffffff; --acc-soft:#dbe8f5;
+  --ok:#17803d; --ok-bg:#e0f3e6; --bad:#b3261e; --bad-bg:#fbe4e2;
+  --f-head:"Space Grotesk","Segoe UI",system-ui,sans-serif; --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161d; --card:#18212b; --ink:#e7edf3; --mut:#97a5b4; --line:#2c3a48; --soft:#1e2935;
+  --acc:#5aa2ea; --acc-ink:#0a1a2b; --acc-soft:#1d3550;
+  --ok:#5fd488; --ok-bg:#15331f; --bad:#ff8a80; --bad-bg:#3a1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161d; --card:#18212b; --ink:#e7edf3; --mut:#97a5b4; --line:#2c3a48; --soft:#1e2935;
+  --acc:#5aa2ea; --acc-ink:#0a1a2b; --acc-soft:#1d3550;
+  --ok:#5fd488; --ok-bg:#15331f; --bad:#ff8a80; --bad-bg:#3a1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);margin:0;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#view{display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;flex-direction:column;gap:2px;padding:4px 2px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font:700 28px/1.15 var(--f-head);margin:0;text-wrap:balance}
+h2{font:700 20px/1.2 var(--f-head);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.mut{color:var(--mut)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{font:inherit;font-weight:500;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button:not(.opt):hover:not(:disabled){border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button.p:hover:not(:disabled){filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.opt:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);min-height:40px}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--acc)}
+.setup{display:flex;flex-direction:column;gap:14px}
+.setup .field{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.meta{display:flex;gap:16px;font-size:14px;color:var(--mut);flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.q{font:600 19px/1.4 var(--f-head);margin:0;text-wrap:pretty}
+.qimg{display:block;max-width:100%;max-height:300px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;align-self:flex-start}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:400;min-height:0}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mut);font:600 13px var(--f-body)}
+.opt .t{flex:1;min-width:0;padding-top:2px;overflow-wrap:anywhere}
+.opt:hover:not(.lock){border-color:var(--acc);background:var(--acc-soft)}
+.opt.lock{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--card)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{background:var(--bad);color:var(--card)}
+.opt.dim{opacity:.55}
+.verdict{border-radius:10px;padding:10px 14px;font-weight:600}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.verdict span{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+.score{font:700 56px/1 var(--f-head);color:var(--acc);font-variant-numeric:tabular-nums}
+.err{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.err .u{color:var(--bad)}.err .a{color:var(--ok);font-weight:500}
+.hint{font-size:13px;color:var(--mut)}
+.nav button{white-space:nowrap;padding-left:14px;padding-right:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top button{padding:6px 12px;min-height:34px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.grid button{width:38px;height:34px;padding:0;min-height:0;font-size:13px;border-radius:8px;font-variant-numeric:tabular-nums}
+.grid button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.grid button.gok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.grid button.gbad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+@media (max-width:480px){.card{padding:16px}h1{font-size:24px}.q{font-size:17px}.nav button{flex:1}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<div class="app">
+  <div class="brand"><div class="eyebrow">Строительные конструкции</div><h1>Тест</h1></div>
+  <div id="view"></div>
+</div>
+<script>
+const SOURCE=[{"q": "Состояние, при превышении которого строительная конструкция перестает удовлетворять предъявляемым к ней проектным требованиям.", "img": [], "o": ["Предельное состояние", "Критическое состояние", "Состояние разрушения", "Угроза", "Разрушение"], "a": 0, "keep": false}, {"q": "Выберите верное понятие для определения: Совокупность сил (нагрузок), приложенных к конструкции (прямое воздействие):", "img": [], "o": ["Воздействие F", "Эффект воздействия", "Угроза", "Особое воздействие", "Сила"], "a": 0, "keep": false}, {"q": "Результат от воздействия на строительную конструкцию или элементы конструкции.", "img": [], "o": ["Воздействие F", "Эффект воздействия", "Угроза", "Особое воздействие", "Сила"], "a": 1, "keep": false}, {"q": "Значение, полученное в результате умножения репрезентативного значения воздействия на частный коэффициент γf:", "img": [], "o": ["Воздействие F", "Эффект воздействия", "Расчетное значение воздействия Fd", "Особое воздействие", "Сила"], "a": 2, "keep": false}, {"q": "Совокупность расчетных значений воздействий, используемых при проверках предельных состояний, когда для рассматриваемой расчетной ситуации действуют одновременно два и более воздействия.", "img": [], "o": ["Сочетание воздействий", "Эффект воздействия", "Расчетное значение воздействия Fd", "Особое воздействие", "Угроза"], "a": 0, "keep": false}, {"q": "Выберите верное понятие для определения: сплав железа с углеродом (до 2 %) и другими элементами:", "img": [], "o": ["сталь", "бетон", "арматура", "железобетон", "чугун"], "a": 0, "keep": false}, {"q": "Выберите верное понятие для определения: свойство материала восстанавливать свою первоначальную форму после снятия внешних нагрузок:", "img": [], "o": ["прочность", "упругость", "пластичность", "хрупкость", "свариваемость"], "a": 1, "keep": false}, {"q": "Выберите верное понятие для определения: свойство материала сохранять деформативное состояние после снятия нагрузки, т.е. получать остаточные деформации без разрушения:", "img": [], "o": ["прочность", "упругость", "пластичность", "хрупкость", "свариваемость"], "a": 2, "keep": false}, {"q": "Выберите верное понятие для определения: сопротивляемость материала внешним силовым воздействиям без разрушения балка:", "img": [], "o": ["прочность", "упругость", "пластичность", "хрупкость", "свариваемость"], "a": 0, "keep": false}, {"q": "Наземное сооружение, имеющее внутреннее пространство, предназначенное для того или иного вида человеческой деятельности (например – отдыха, работы, учебы и т.д.) – это", "img": [], "o": ["Здание", "Сооружение", "Конструкция", "Помещение", "Фундамент"], "a": 0, "keep": false}, {"q": "Всё что искусственно возведено человеком для удовлетворения материальных и духовных потребностей общества, т.е. постройки технического назначения, функционирование которых не связано с пребыванием людей", "img": [], "o": ["Здание", "Сооружение", "Конструкция", "Помещение", "Фундамент"], "a": 1, "keep": false}, {"q": "Здания, предназначенные для обслуживания бытовых и общественных потребностей людей, называются", "img": [], "o": ["гражданские", "промышленные", "сельскохозяйственные", "жилые", "общественные"], "a": 0, "keep": false}, {"q": "Здания, сооружённые для размещения орудий производства и выполнения трудовых процессов, в результате которых получается промышленная продукция (здания цехов, электростанция и др.), называются", "img": [], "o": ["гражданские", "промышленные", "сельскохозяйственные", "жилые", "общественные"], "a": 1, "keep": false}, {"q": "Здания, обслуживающие потребности сельского хозяйства (здания для содержания животных и птиц, теплицы и т.п.), называются", "img": [], "o": ["гражданские", "промышленные", "сельскохозяйственные", "жилые", "общественные"], "a": 2, "keep": false}, {"q": "Расстояние по вертикали от уровня пола ниже расположенного этажа до уровня пола выше расположенного этажа.", "img": [], "o": ["Шаг", "Пролет", "Высота этажа", "Высота помещения", "Отметка"], "a": 2, "keep": false}, {"q": "Внутренняя вертикальная ограждающая ненесущая стена, опирающаяся на перекрытие, и разделяющая смежные помещения в здании.", "img": [], "o": ["Перегородка", "Перекрытие", "Перемычка", "Фундамент"], "a": 0, "keep": false}, {"q": "Взаимоувязанную совокупность вертикальных и горизонтальных несущих конструкций здания, которые, воспринимая все приходящиеся на него нагрузки и воздействия, совместно обеспечивают пространственную жесткость и устойчивость здания, называют", "img": [], "o": ["Конструктивной системой", "Конструктивной схемой", "Расчетной схемой", "Рабочей схемой"], "a": 0, "keep": false}, {"q": "Систему вертикальных (стены, столбы) и горизонтальных (перекрытия, покрытия) элементов, которые обеспечивают зданию пространственную жесткость, называют", "img": [], "o": ["Конструктивной системой", "Конструктивной схемой", "Расчетной схемой", "Рабочей схемой"], "a": 1, "keep": false}, {"q": "Воздействие, значение которого в течение заданного периода времени изменяется значительно, но не является монотонным, называется", "img": [], "o": ["Постоянным", "переменным", "особым", "прямым", "косвенным"], "a": 1, "keep": false}, {"q": "Воздействие, значение которого в течение заданного периода времени изменяется незначительно или изменяется в одном направлении (монотонно возрастает или убывает) до достижения установленного предельного значения.", "img": [], "o": ["Постоянным", "переменным", "особым", "прямым", "сейсмические"], "a": 0, "keep": false}, {"q": "Выберите верное суждение: характеристическое значение снеговой нагрузки на грунт зависит от", "img": [], "o": ["функционального назначения здания", "снегового района (карта снеговых районов) и от высоты местности над уровнем моря A, м", "снегового района (карта снеговых районов)", "от высоты местности над уровнем моря A, м", "снегового района (карта снеговых районов) и функционального назначения здания"], "a": 1, "keep": false}, {"q": "Выберите верное суждение: к переменным воздействиям относятся:", "img": [], "o": ["Полезные нагрузки на перекрытия зданий, балки и покрытия, ветровые воздействия и снеговые нагрузки", "Собственный вес конструкций, стационарного оборудования, дорожного покрытия и косвенные воздействия", "Взрывы или удары транспортных средств", "Собственный вес конструкций, стационарного оборудования, дождевые воздействия", "Полезные нагрузки на перекрытия зданий, балки и покрытия, ветровые воздействия и дождевые нагрузки"], "a": 0, "keep": false}, {"q": "Выберите верное суждение: Воздействия в зависимости от их изменения во времени классифицируются следующим образом", "img": [], "o": ["Постоянные, переменные, особые", "Прямые, косвенные", "Статистические, динамические", "Фиксированные, свободные", "Сосредоточенные, равномерно распределенные"], "a": 0, "keep": false}, {"q": "По степени раскисления стали могут быть:", "img": [], "o": ["кипящими, полуспокойными и спокойными", "углеродистые и легированные", "простые и кислые", "периодического профиля и гладкие", "термически упрочненные и упрочненные в холодном состоянии"], "a": 0, "keep": false}, {"q": "Выберите верное суждение: недостатком металлоконструкций является:", "img": [], "o": ["Надежность", "Легкость", "Индустриальность", "Непроницаемость", "Небольшая огнестойкость"], "a": 4, "keep": false}, {"q": "Основные типы балочных площадок:", "img": [], "o": ["простая, обычная, усложненная", "упрощенного типа, нормального типа, усложненного типа", "нормального типа, усложненного типа", "упрощенного типа, усложненного типа", "упрощенного типа, усложненного типа, упрочненного типа"], "a": 1, "keep": false}, {"q": "В металлической колонне различают следующие основные части", "img": [], "o": ["оголовок и база", "стержень и база", "оголовок, стержень, база", "оголовок и стержень", "оголовок, стержень, база, стакан"], "a": 2, "keep": false}, {"q": "По химическому составу стали подразделяются:", "img": [], "o": ["кипящими, полуспокойными и спокойными", "углеродистые и легированные", "простые и кислые", "периодического профиля и гладкие", "термически упрочненные и упрочненные в холодном состоянии"], "a": 1, "keep": false}, {"q": "В стали С235 буква С означает", "img": [], "o": ["сильный", "сталь строительная", "(от латинского) арматура", "сталь", "(от англ.) прочность"], "a": 1, "keep": false}, {"q": "Дайте название следующей прочностной характеристике стали fyd", "img": [], "o": ["характеристическое (нормативное) значение предела текучести стали", "расчетное значение предела текучести стали", "модуль упругости", "момент инерции", "модуль сдвига"], "a": 1, "keep": false}, {"q": "Дайте название следующей прочностной характеристике стали fyk", "img": [], "o": ["характеристическое (нормативное) значение предела текучести стали", "расчетное значение предела текучести стали", "модуль упругости", "момент инерции", "модуль сдвига"], "a": 0, "keep": false}, {"q": "Дайте название следующей физической характеристике стали E", "img": [], "o": ["предел текучести", "предел прочности", "модуль упругости", "нормативное сопротивление", "модуль сдвига"], "a": 2, "keep": false}, {"q": "База в колонне служит для", "img": [], "o": ["поддержки (опирания) вышележащих конструкций", "передачи давления колонны на фундамент или нижележащую конструкцию", "восприятия нагрузки и передачи ее на оголовок", "перераспределения нагрузки", "соединения колонны с фундаментом или вышележащей конструкцией"], "a": 1, "keep": false}, {"q": "Оголовок в колонне служит для", "img": [], "o": ["поддержки (опирания) вышележащих конструкций", "передачи давления колонны на фундамент или нижележащую конструкцию", "восприятия нагрузки и передачи ее на базу", "перераспределения нагрузки", "соединения колонны с фундаментом или вышележащей конструкцией"], "a": 0, "keep": false}, {"q": "3 ур. №1. Условие прочности изгибаемых элементов при действии момента в одной из главных плоскостей:", "img": [], "o": ["M_Ed · W_n,min / (f_yd · γc) ≤ 1", "M_Ed / (A · f_yd · γc) ≤ 1", "M_Ed / (W_n,min · f_yd · γc) ≤ 1", "M_Ed / (W_n,min · E · γc) ≤ 1"], "a": 2, "keep": false}, {"q": "3 ур. №2. Условие прочности изгибаемых элементов при действии в сечении поперечной силы:", "img": [], "o": ["V_Ed · I / (S · t_w · f_s · γc) ≤ 1", "V_Ed · S / (I · t_w · f_s · γc) ≤ 1", "V_Ed · S / (I · b · f_s · γc) ≤ 1", "V_Ed · S / (I · t_w · E · γc) ≤ 1"], "a": 1, "keep": false}, {"q": "3 ур. №3. Формула для проверки жесткости балки:", "img": [], "o": ["f / l = 5/384 · Q_n · l² / (I_x · E) ≤ f_u / l", "f / l = 1/8 · Q_n · l³ / (I_x · E) ≤ f_u / l", "f / l = 5/384 · Q_n · l³ / (W_x · E) ≤ f_u / l", "f / l = 5/384 · Q_n · l³ / (I_x · E) ≤ f_u / l"], "a": 3, "keep": false}, {"q": "3 ур. №4. Формула, по которой выполняется расчет на устойчивость колонн сплошного сечения при центральном сжатии силой N_Ed:", "img": [], "o": ["N_Ed / (A · f_yd · γc) ≤ 1", "N_Ed · φ / (A · f_yd · γc) ≤ 1", "N_Ed / (φ · A · f_yd · γc) ≤ 1", "N_Ed / (φ · W · f_yd · γc) ≤ 1"], "a": 2, "keep": false}, {"q": "3 ур. №5. Первое основное сочетание воздействий (ТКП EN 1990, выражение 6.10a):", "img": [], "o": ["Σ G_k,j + P + Q_k,1 + Σ ψ_0,i · Q_k,i", "Σ G_k,j + P + ψ_1,1 · Q_k,1 + Σ ψ_2,i · Q_k,i", "Σ γ_G,j · G_k,j + γ_Q,1 · ψ_0,1 · Q_k,1 + Σ γ_Q,i · ψ_0,i · Q_k,i", "Σ ξ_j · γ_G,j · G_k,j + γ_Q,1 · Q_k,1 + Σ γ_Q,i · ψ_0,i · Q_k,i"], "a": 2, "keep": false}, {"q": "3 ур. №6. Второе основное сочетание воздействий (ТКП EN 1990, выражение 6.10b):", "img": [], "o": ["Σ ξ_j · γ_G,j · G_k,j + γ_Q,1 · Q_k,1 + Σ γ_Q,i · ψ_0,i · Q_k,i", "Σ γ_G,j · G_k,j + γ_Q,1 · ψ_0,1 · Q_k,1 + Σ γ_Q,i · ψ_0,i · Q_k,i", "Σ G_k,j + P + Q_k,1 + Σ ψ_0,i · Q_k,i", "Σ G_k,j + P + ψ_1,1 · Q_k,1 + Σ ψ_2,i · Q_k,i"], "a": 0, "keep": false}, {"q": "3 ур. №7. Формула для определения снеговой нагрузки на покрытие:", "img": [], "o": ["s = C_e · C_t · s_k", "s = μ_i · C_e · s_k / C_t", "s = μ_i + C_e + C_t + s_k", "s = μ_i · C_e · C_t · s_k"], "a": 3, "keep": false}];
+const L=['А','Б','В','Г','Д','Е','Ж','З'];
+const view=document.getElementById('view');
+let DATA=[],S=null,CFG={n:0,rq:false,ro:false},LIST=false,EXIT=false;
+const KEY='mt_konstr_v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({n:DATA.length,cfg:CFG,s:{items:S.items,cur:S.cur,el:Date.now()-S.t0}}))}catch(e){}}
+function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
+function loadSave(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!r||r.n!==DATA.length||!r.s||!r.s.items||!r.s.items.length||r.s.items.some(x=>!DATA[x.i]))return null;return r}catch(e){return null}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const imgs=d=>d.img.map(s=>`<img class="qimg" src="${s}" alt="Рисунок к вопросу">`).join('');
+
+function setup(){
+  const T=DATA.length; if(!CFG.n) CFG.n=T;
+  const opts=[20,50,100].filter(x=>x<T).concat([T]);
+  const sv=loadSave();let resume='';
+  if(sv){const it=sv.s.items,ok=it.filter(x=>x.ans===DATA[x.i].a).length,dn=it.filter(x=>x.ans!==null||x.shown).length;
+    resume=`<div class="card"><h2>Незаконченный тест</h2><div class="meta"><span>Отвечено: <b>${dn}</b> из ${it.length}</span><span>Верно: <b>${ok}</b></span></div>
+    <div class="row"><button id="fresh">Удалить прогресс</button><button class="p" id="resume">Продолжить</button></div></div>`}
+  view.innerHTML=resume+`<div class="card setup">
+    <h2>${sv?'Новый тест':'Настройка'}</h2>
+    <div class="field"><label for="n">Количество вопросов</label>
+      <select id="n">${opts.map(x=>`<option value="${x}" ${x===CFG.n?'selected':''}>${x===T?'все ('+T+')':x}</option>`).join('')}</select></div>
+    <label class="check"><input type="checkbox" id="rq" ${CFG.rq?'checked':''}> Случайный порядок вопросов</label>
+    <label class="check"><input type="checkbox" id="ro" ${CFG.ro?'checked':''}> Перемешивать варианты ответов</label>
+    <p class="hint" style="margin:0">После выбора ответа сразу показывается правильный вариант. Вопросов с рисунками: ${DATA.filter(d=>d.img.length).length}.</p>
+    <div class="row"><span class="mut">В базе ${T} вопросов</span><button class="p" id="go">Начать тест</button></div></div>`;
+  if(sv){document.getElementById('resume').onclick=()=>{CFG=sv.cfg||CFG;S={items:sv.s.items,cur:Math.min(sv.s.cur,sv.s.items.length-1),t0:Date.now()-sv.s.el};LIST=false;render();top_()};
+    document.getElementById('fresh').onclick=()=>{clearSave();setup()}}
+  document.getElementById('go').onclick=()=>{
+    CFG={n:+document.getElementById('n').value,rq:document.getElementById('rq').checked,ro:document.getElementById('ro').checked};
+    let idx=DATA.map((_,i)=>i); if(CFG.rq) idx=shuffle(idx); idx=idx.slice(0,CFG.n); if(!CFG.rq) idx.sort((a,b)=>a-b);
+    S={items:idx.map(i=>{const d=DATA[i];let ord=d.o.map((_,k)=>k);if(CFG.ro&&!d.keep)ord=shuffle(ord);return{i,ord,ans:null,shown:false}}),cur:0,t0:Date.now()};
+    LIST=false;EXIT=false;render();window.scrollTo(0,0);
+  };
+}
+function render(){
+  save();
+  const it=S.items[S.cur],d=DATA[it.i],N=S.items.length;
+  const answered=S.items.filter(x=>x.ans!==null||x.shown).length, right=S.items.filter(x=>x.ans===DATA[x.i].a).length;
+  const locked=it.ans!==null||it.shown, last=S.cur===N-1;
+  let verdict='';
+  if(it.ans!==null&&it.ans===d.a) verdict='<div class="verdict ok">Верно</div>';
+  else if(locked) verdict=`<div class="verdict bad">${it.shown&&it.ans===null?'Правильный ответ':'Неверно'}<span>${esc(d.o[d.a])}</span></div>`;
+  view.innerHTML=`<div class="card">
+    <div class="top"><div class="meta"><span>Вопрос <b>${S.cur+1}</b> из ${N}</span><span>Верно: <b>${right}</b></span><span>Отвечено: <b>${answered}</b></span></div>
+      <button id="menu">← В меню</button></div>
+    <div class="bar"><i style="width:${answered/N*100}%"></i></div>
+    <p class="q">${esc(d.q)}</p>${imgs(d)}
+    <div class="opts">${it.ord.map((k,pos)=>{let c='opt';if(locked){c+=' lock';if(k===d.a)c+=' ok';else if(it.ans===k)c+=' bad';else c+=' dim'}
+      return`<button class="${c}" data-k="${k}" ${locked?'aria-disabled="true"':''}><span class="k">${L[pos]}</span><span class="t">${esc(d.o[k])}</span></button>`}).join('')}</div>
+    ${verdict}
+    <div class="row nav"><button id="pv" ${S.cur===0?'disabled':''}>← Назад</button>
+      ${locked?'':'<button id="sh">Показать ответ</button>'}
+      <button class="p" id="nx">${last?'Завершить':'Далее →'}</button></div>
+    <button id="lt" aria-expanded="${LIST}">${LIST?'Скрыть список вопросов ▲':'Список вопросов ▼'}</button>
+    ${LIST?`<div class="list"><div class="grid">${S.items.map((x,j)=>{const g=x.ans===null?(x.shown?'gbad':''):(x.ans===DATA[x.i].a?'gok':'gbad');return`<button class="${g} ${j===S.cur?'cur':''}" data-j="${j}">${j+1}</button>`}).join('')}</div>
+      <span class="hint">Зелёные: верно, красные: ошибка или показан ответ.</span></div>`:''}</div>`;
+  view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;it.ans=+b.dataset.k;render()});
+  document.getElementById('menu').onclick=()=>{S=null;LIST=false;setup();top_()};
+  document.getElementById('lt').onclick=()=>{LIST=!LIST;render()};
+  view.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.j;LIST=false;render();top_()});
+  document.getElementById('pv').onclick=()=>{EXIT=false;S.cur--;render();top_()};
+  const sh=document.getElementById('sh');if(sh)sh.onclick=()=>{it.shown=true;render()};
+  document.getElementById('nx').onclick=()=>{if(last)finish();else{EXIT=false;S.cur++;render();top_()}};
+}
+function top_(){window.scrollTo(0,0)}
+function finish(){LIST=false;EXIT=false;clearSave();
+  const N=S.items.length;let ok=0;const wrong=[];
+  S.items.forEach((x,j)=>{const d=DATA[x.i];if(x.ans===d.a)ok++;else wrong.push({j,d,x})});
+  const pct=Math.round(ok/N*100),sec=Math.round((Date.now()-S.t0)/1000);
+  view.innerHTML=`<div class="card"><h2>Результат</h2><div class="score">${pct}%</div>
+    <div class="meta"><span>Верно: <b>${ok}</b> из ${N}</span><span>Ошибок: <b>${wrong.length}</b></span><span>Время: <b>${Math.floor(sec/60)} мин ${sec%60} с</b></span></div>
+    <div class="row"><button id="again">Новый тест</button><button class="p" id="rt" ${wrong.length?'':'disabled'}>Повторить ошибки</button></div></div>
+    ${wrong.length?`<div class="card"><h2>Разбор ошибок</h2>${wrong.map(w=>`<div class="err"><div><b>${w.j+1}.</b> ${esc(w.d.q)}</div>${imgs(w.d)}
+      <div class="u">${w.x.ans===null?'Ответа нет':'Ваш ответ: '+esc(w.d.o[w.x.ans])}</div><div class="a">Правильно: ${esc(w.d.o[w.d.a])}</div></div>`).join('')}</div>`:''}`;
+  document.getElementById('again').onclick=setup;
+  document.getElementById('rt').onclick=()=>{S={items:wrong.map(w=>({i:w.x.i,ord:w.x.ord,ans:null,shown:false})),cur:0,t0:Date.now()};render();top_()};
+  top_();
+}
+document.addEventListener('keydown',e=>{
+  if(!S||!document.getElementById('nx'))return;
+  if(e.key==='ArrowRight'||e.key==='Enter'){if(e.target.tagName!=='BUTTON'||e.key==='ArrowRight')document.getElementById('nx').click()}
+  else if(e.key==='ArrowLeft'){const p=document.getElementById('pv');if(p&&!p.disabled)p.click()}
+  else if(/^[1-8]$/.test(e.key)){const b=view.querySelectorAll('.opt')[+e.key-1];if(b)b.click()}
+});
+(async()=>{
+  try{DATA=SOURCE||await (await fetch('questions.json')).json();}
+  catch(e){view.innerHTML='<div class="card"><h2>Не удалось загрузить вопросы</h2><p class="mut">Обнови страницу.</p></div>';return}
+  setup();
+})();
+</script>
+</body></html>
